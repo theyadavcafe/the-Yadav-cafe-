@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Yadav Cafe — Modern Dining & Table Ordering</title>
+  <title>The Yadav Cafe — Sip • Chill • Repeat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
-      --green-dark: #14532d;
-      --green-main: #15803d;
-      --green-bright: #16a34a;
-      --green-soft: #dcfce7;
-      --green-tint: #f0fdf4;
-      --bg: #f6faf7;
-      --card: rgba(255, 255, 255, 0.94);
-      --text: #0f172a;
-      --muted: #526071;
-      --border: #e2e8e5;
+      --accent-dark: #92400e;
+      --accent-main: #d97706;
+      --accent-bright: #f59e0b;
+      --accent-soft: #fef3c7;
+      --accent-tint: #fffbeb;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: rgba(217, 119, 6, 0.22);
+      --veg-green: #15803d;
     }
 
     * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -28,32 +28,31 @@
       min-height: 100vh;
       color: var(--text);
       padding-bottom: 110px;
-      background-color: var(--bg);
+      background-color: #292524;
       background-image:
-        linear-gradient(180deg, rgba(20, 83, 45, 0.28) 0%, rgba(240, 253, 244, 0.86) 35%, rgba(246, 250, 247, 0.92) 100%),
-        url('./cafe-bg.png');
+        linear-gradient(180deg, rgba(28, 25, 23, 0.24) 0%, rgba(28, 25, 23, 0.38) 55%, rgba(28, 25, 23, 0.50) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='900' viewBox='0 0 1200 900'%3E%3Cdefs%3E%3CradialGradient id='glow1' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%23fbbf24' stop-opacity='0.55'/%3E%3Cstop offset='55%25' stop-color='%23b45309' stop-opacity='0.28'/%3E%3Cstop offset='100%25' stop-color='%231c1917' stop-opacity='0.92'/%3E%3C/radialGradient%3E%3ClinearGradient id='neon' x1='0%25' y1='0%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='50%25' stop-color='%23fef3c7'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='900' fill='%23181412'/%3E%3Crect width='1200' height='900' fill='url(%23glow1)'/%3E%3Crect x='140' y='110' width='920' height='150' rx='22' fill='%23120f0d' stroke='url(%23neon)' stroke-width='3' opacity='0.85'/%3E%3Ctext x='600' y='198' text-anchor='middle' fill='%23fde68a' font-family='Georgia, serif' font-style='italic' font-size='56' font-weight='bold'%3ETheyadavcafe%3C/text%3E%3Ctext x='600' y='238' text-anchor='middle' fill='%23fbbf24' font-family='sans-serif' font-size='18' letter-spacing='6'%3ESIP • CHILL • REPEAT%3C/text%3E%3Crect x='180' y='300' width='840' height='460' rx='18' fill='none' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='3'/%3E%3Cline x1='460' y1='300' x2='460' y2='760' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='3'/%3E%3Cline x1='740' y1='300' x2='740' y2='760' stroke='%23f59e0b' stroke-opacity='0.35' stroke-width='3'/%3E%3C/svg%3E");
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
     }
 
-    /* Big Bold Modern Brand Header */
     .brand-hero {
-      background: linear-gradient(145deg, rgba(15, 61, 33, 0.92) 0%, rgba(21, 128, 61, 0.90) 58%, rgba(34, 197, 94, 0.88) 100%);
+      background: linear-gradient(145deg, rgba(28, 25, 23, 0.92) 0%, rgba(120, 53, 15, 0.90) 60%, rgba(217, 119, 6, 0.88) 100%);
       backdrop-filter: blur(8px);
       color: #ffffff;
       padding: 28px 18px 34px;
       border-bottom-left-radius: 28px;
       border-bottom-right-radius: 28px;
-      box-shadow: 0 14px 32px rgba(21, 128, 61, 0.22);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
     }
     .hero-inner { max-width: 680px; margin: 0 auto; }
     .hero-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .eyebrow {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 11px;
@@ -68,29 +67,29 @@
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -1px;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      color: #fef3c7;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
     }
     .brand-sub {
       margin: 8px 0 0;
       font-size: 14px;
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 251, 235, 0.92);
     }
     .table-badge {
-      background: #ffffff;
-      color: var(--green-dark);
+      background: #fef3c7;
+      color: var(--accent-dark);
       padding: 9px 16px;
       border-radius: 14px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 13px;
       letter-spacing: 0.4px;
       white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .container { max-width: 680px; margin: -18px auto 0; padding: 0 14px; }
 
-    /* Search & Category Filter */
     .search-wrap {
       background: var(--card);
       backdrop-filter: blur(10px);
@@ -100,7 +99,7 @@
       align-items: center;
       gap: 10px;
       border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
     }
     .search-wrap input {
       width: 100%;
@@ -122,6 +121,7 @@
     .cat-row::-webkit-scrollbar { display: none; }
     .cat-pill {
       background: var(--card);
+      backdrop-filter: blur(8px);
       color: var(--muted);
       border: 1px solid var(--border);
       padding: 8px 16px;
@@ -133,10 +133,10 @@
       transition: 0.2s ease;
     }
     .cat-pill.active {
-      background: var(--green-main);
+      background: var(--accent-main);
       color: #ffffff;
-      border-color: var(--green-main);
-      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.25);
+      border-color: var(--accent-main);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.32);
     }
 
     .section-head {
@@ -148,13 +148,14 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: var(--green-dark);
-      background: rgba(255, 255, 255, 0.78);
-      padding: 6px 12px;
-      border-radius: 10px;
+      color: var(--accent-dark);
+      background: rgba(255, 251, 235, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
 
-    /* Upscale Menu Card */
     .dish-card {
       background: var(--card);
       backdrop-filter: blur(10px);
@@ -165,16 +166,16 @@
       display: flex;
       gap: 14px;
       align-items: center;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .dish-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); }
+    .dish-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2); }
     .dish-photo {
       width: 90px;
       height: 90px;
       border-radius: 14px;
       object-fit: cover;
-      background: var(--green-soft);
+      background: var(--accent-soft);
       flex-shrink: 0;
     }
     .dish-info { flex: 1; min-width: 0; }
@@ -184,13 +185,13 @@
       gap: 5px;
       font-size: 11px;
       font-weight: 800;
-      color: var(--green-main);
+      color: var(--veg-green);
       margin-bottom: 4px;
     }
     .veg-box {
       width: 12px;
       height: 12px;
-      border: 1.5px solid var(--green-main);
+      border: 1.5px solid var(--veg-green);
       border-radius: 3px;
       display: inline-flex;
       align-items: center;
@@ -201,17 +202,17 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--green-main);
+      background: var(--veg-green);
     }
     .dish-name { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
     .dish-copy { margin: 4px 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
     .dish-bottom { display: flex; justify-content: space-between; align-items: center; }
-    .dish-price { font-size: 17px; font-weight: 800; color: var(--green-dark); }
+    .dish-price { font-size: 17px; font-weight: 900; color: var(--accent-dark); }
 
     .btn-add {
-      background: var(--green-tint);
-      color: var(--green-dark);
-      border: 1.5px solid #86efac;
+      background: var(--accent-tint);
+      color: var(--accent-dark);
+      border: 1.5px solid #fcd34d;
       padding: 7px 18px;
       border-radius: 10px;
       font-size: 12.5px;
@@ -221,11 +222,11 @@
     .qty-stepper {
       display: inline-flex;
       align-items: center;
-      background: var(--green-main);
+      background: var(--accent-main);
       color: #ffffff;
       border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
     }
     .qty-stepper button {
       width: 32px;
@@ -239,7 +240,6 @@
     }
     .qty-stepper span { padding: 0 8px; font-weight: 800; font-size: 14px; }
 
-    /* Floating Cart Pill */
     .floating-cart {
       position: fixed;
       bottom: 16px;
@@ -247,31 +247,30 @@
       right: 14px;
       max-width: 652px;
       margin: 0 auto;
-      background: #0f172a;
+      background: #1c1917;
+      border: 1px solid rgba(251, 191, 36, 0.4);
       color: #ffffff;
       padding: 14px 18px;
       border-radius: 18px;
       display: none;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
       z-index: 30;
       cursor: pointer;
     }
     .cart-action {
-      background: var(--green-bright);
-      color: #ffffff;
+      background: var(--accent-bright);
+      color: #1c1917;
       padding: 10px 16px;
       border-radius: 12px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 13.5px;
     }
 
-    /* Screens */
     .screen { display: none; }
     .screen.active { display: block; }
 
-    /* Cards / Panels */
     .box-card {
       background: var(--card);
       backdrop-filter: blur(10px);
@@ -279,7 +278,7 @@
       border-radius: 20px;
       padding: 20px;
       margin-top: 20px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     }
     .summary-row {
       display: flex;
@@ -294,34 +293,22 @@
       padding-top: 14px;
       font-size: 19px;
       font-weight: 900;
-      color: var(--green-dark);
+      color: var(--accent-dark);
     }
-    .field-input, .field-textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 14px;
-      margin: 8px 0 14px;
-      outline: none;
-      background: #fff;
-      color: var(--text);
-    }
-    .field-input:focus, .field-textarea:focus { border-color: var(--green-main); }
-    .btn-group { display: flex; gap: 10px; }
+    .btn-group { display: flex; gap: 10px; margin-top: 16px; }
     .btn-back {
       flex: 1;
-      background: #f1f5f9;
+      background: #f5f5f4;
       color: var(--text);
-      border: none;
+      border: 1px solid #e7e5e4;
       padding: 13px;
       border-radius: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary-wa {
+    .btn-primary-sheet {
       flex: 2;
-      background: var(--green-bright);
+      background: var(--accent-main);
       color: #ffffff;
       border: none;
       padding: 13px;
@@ -329,29 +316,11 @@
       font-size: 14.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+      box-shadow: 0 8px 18px rgba(217, 119, 6, 0.3);
     }
+    .btn-primary-sheet:disabled { opacity: 0.65; cursor: not-allowed; }
+    .status-note { font-size: 13px; font-weight: 700; color: var(--veg-green); margin-top: 10px; min-height: 18px; }
 
-    /* Feedback Section */
-    .stars { display: flex; gap: 8px; margin: 10px 0 14px; }
-    .star-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--green-tint);
-      color: var(--green-dark);
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .star-btn.active {
-      background: var(--green-main);
-      color: #ffffff;
-      border-color: var(--green-main);
-    }
-
-    /* QR Grid (Table 1 - 8) */
     .qr-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -359,20 +328,20 @@
       margin-top: 16px;
     }
     .qr-card {
-      background: linear-gradient(180deg, var(--green-tint) 0%, #ffffff 100%);
-      border: 1.5px solid #bbf7d0;
+      background: linear-gradient(180deg, var(--accent-tint) 0%, #ffffff 100%);
+      border: 1.5px solid #fde68a;
       border-radius: 16px;
       padding: 12px;
       text-align: center;
     }
-    .qr-card small { font-size: 11px; font-weight: 800; color: var(--green-main); letter-spacing: 0.5px; text-transform: uppercase; }
+    .qr-card small { font-size: 11px; font-weight: 800; color: var(--accent-main); letter-spacing: 0.5px; text-transform: uppercase; }
     .qr-card h4 { margin: 3px 0 8px; font-size: 16px; font-weight: 800; color: var(--text); }
     .qr-canvas-wrap { background: #fff; padding: 8px; border-radius: 12px; display: inline-flex; border: 1px solid var(--border); }
     .btn-dl {
       margin-top: 9px;
       width: 100%;
-      background: var(--green-soft);
-      color: var(--green-dark);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
       border: none;
       padding: 7px;
       border-radius: 8px;
@@ -384,14 +353,13 @@
 </head>
 <body>
 
-  <!-- BIG BRAND HEADER -->
   <header class="brand-hero">
     <div class="hero-inner">
       <div class="hero-bar">
         <div>
-          <div class="eyebrow">Signature Cafe & Dining</div>
+          <div class="eyebrow">Sip • Chill • Repeat</div>
           <h1 class="brand-title">The Yadav Cafe</h1>
-          <p class="brand-sub">Artisan Brews • Fresh Bites • Seamless Table Ordering</p>
+          <p class="brand-sub">Artisan Brews • Golden Bites • Direct Table Ordering</p>
         </div>
         <div class="table-badge" id="tablePill">TABLE 1</div>
       </div>
@@ -399,7 +367,7 @@
   </header>
 
   <main class="container">
-    <!-- SCREEN 1: MENU + FEEDBACK + QR STUDIO -->
+    <!-- SCREEN 1: MENU + QR STUDIO -->
     <div id="menuScreen" class="screen active">
       <div class="search-wrap">
         <span>🔍</span>
@@ -420,23 +388,6 @@
 
       <div id="menuList"></div>
 
-      <!-- GUEST FEEDBACK CARD -->
-      <section class="box-card" id="feedbackSection">
-        <h3 style="margin:0; font-size:18px; font-weight:800;">Guest Feedback</h3>
-        <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Apna experience rate karein aur review share karein.</p>
-
-        <div class="stars" id="ratingStars">
-          <button type="button" class="star-btn" onclick="setRating(1, this)">1★</button>
-          <button type="button" class="star-btn" onclick="setRating(2, this)">2★</button>
-          <button type="button" class="star-btn" onclick="setRating(3, this)">3★</button>
-          <button type="button" class="star-btn" onclick="setRating(4, this)">4★</button>
-          <button type="button" class="star-btn active" onclick="setRating(5, this)">5★</button>
-        </div>
-
-        <textarea class="field-textarea" id="feedbackMsg" rows="2" placeholder="Taste, service ya ambience ke baare mein likhein..."></textarea>
-        <button type="button" class="btn-primary-wa" style="width:100%;" onclick="sendFeedback()">Send Feedback on WhatsApp</button>
-      </section>
-
       <!-- OWNER QR STUDIO: TABLE 1 TO 8 -->
       <section class="box-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -455,47 +406,41 @@
       <div class="box-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h2 style="margin:0; font-size:20px; font-weight:800;">Bill Summary</h2>
-          <span class="table-badge" style="padding:5px 12px; border:1px solid #bbf7d0;" id="billTableLabel">TABLE 1</span>
+          <span class="table-badge" style="padding:5px 12px; border:1px solid #fde68a;" id="billTableLabel">TABLE 1</span>
         </div>
 
         <div id="billRows" style="margin-top:12px;"></div>
         <div class="summary-total">
-          <span>Total Amount</span>
+          <span>Rate</span>
           <span id="billTotalVal">₹0</span>
         </div>
 
-        <label style="display:block; margin-top:16px; font-size:13px; font-weight:700;">Guest Name / Special Request (Optional)</label>
-        <input type="text" class="field-input" id="customerNote" placeholder="e.g. Aman — Less sweet / Extra hot" />
-
         <div class="btn-group">
           <button type="button" class="btn-back" onclick="goScreen('menuScreen')">← Back</button>
-          <button type="button" class="btn-primary-wa" onclick="placeWhatsAppOrder()">Next & Order on WhatsApp →</button>
+          <button type="button" class="btn-primary-sheet" id="placeOrderBtn" onclick="placeOrderToSheet()">Next & Place Order →</button>
         </div>
+        <div class="status-note" id="orderStatus"></div>
       </div>
     </div>
 
     <!-- SCREEN 3: RECEIPT -->
     <div id="receiptScreen" class="screen">
       <div class="box-card" style="text-align:center;">
-        <div style="width:56px; height:56px; border-radius:50%; background:var(--green-soft); color:var(--green-main); font-size:28px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;">✓</div>
-        <h2 style="margin:12px 0 4px; color:var(--green-dark); font-weight:900;">Order Confirmed!</h2>
+        <div style="width:56px; height:56px; border-radius:50%; background:var(--accent-soft); color:var(--accent-dark); font-size:28px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;">✓</div>
+        <h2 style="margin:12px 0 4px; color:var(--accent-dark); font-weight:900;">Order Sent!</h2>
         <p style="margin:0; font-size:13px; color:var(--muted);">Order ID: <strong id="receiptOrderId"></strong> • <strong id="receiptTableText"></strong></p>
 
         <div id="receiptItemsList" style="text-align:left; margin-top:16px; border-top:1px solid var(--border); padding-top:8px;"></div>
         <div class="summary-total">
-          <span>Total Bill</span>
+          <span>Rate</span>
           <span id="receiptTotalVal">₹0</span>
         </div>
 
-        <a id="waOrderLink" href="#" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none; margin-top:18px;">
-          <button type="button" class="btn-primary-wa" style="width:100%;">Open WhatsApp Order</button>
-        </a>
-        <button type="button" class="btn-back" style="width:100%; margin-top:10px;" onclick="newOrderReset()">Order More Items</button>
+        <button type="button" class="btn-primary-sheet" style="width:100%; margin-top:18px;" onclick="newOrderReset()">+ Order More Items</button>
       </div>
     </div>
   </main>
 
-  <!-- FLOATING CART BAR -->
   <div class="floating-cart" id="floatingCart" onclick="openBillScreen()">
     <div>
       <div style="font-size:12px; opacity:0.8;" id="cartCountLabel">0 Items</div>
@@ -506,7 +451,7 @@
 
   <script>
     const CAFE_NAME = "The Yadav Cafe";
-    const WHATSAPP_NUMBER = "917800078551";
+    const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby9D58X3sxuVRG8DcwkocuX9VfyeGNIa7f3GK8dQ7p--TZm3iDg5BGGmZRKAUBnYodYLA/exec";
     const TOTAL_TABLES = 8;
 
     const MENU_ITEMS = [
@@ -583,7 +528,6 @@
 
     let cart = {};
     let activeCat = "All";
-    let selectedRating = 5;
 
     function selectCategory(cat, btn) {
       activeCat = cat;
@@ -613,7 +557,7 @@
         const qty = cart[item.id] || 0;
         return `
           <article class="dish-card">
-            <img class="dish-photo" src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/300x300/dcfce7/15803d?text=${encodeURIComponent(item.name)}'" />
+            <img class="dish-photo" src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/300x300/fef3c7/92400e?text=${encodeURIComponent(item.name)}'" />
             <div class="dish-info">
               <div class="veg-tag"><span class="veg-box"></span> PURE VEG</div>
               <h3 class="dish-name">${item.name}</h3>
@@ -671,6 +615,7 @@
 
     function openBillScreen() {
       const { items, total } = getOrderTotals();
+      document.getElementById("orderStatus").innerText = "";
       document.getElementById("billRows").innerHTML = items.map(i => `
         <div class="summary-row">
           <span><strong>${i.name}</strong> × ${i.qty}</span>
@@ -681,65 +626,55 @@
       goScreen("billScreen");
     }
 
-    function placeWhatsAppOrder() {
+    async function placeOrderToSheet() {
       const { items, total } = getOrderTotals();
       if (!items.length) return;
-      const note = document.getElementById("customerNote").value.trim();
+
+      const btn = document.getElementById("placeOrderBtn");
+      const statusEl = document.getElementById("orderStatus");
       const orderId = "YDV-" + Math.floor(1000 + Math.random() * 9000);
 
-      const lines = [
-        `*${CAFE_NAME} — New Order*`,
-        `Order ID: *${orderId}*`,
-        `Table: *Table ${tableNo}*`,
-        `----------------------`,
-        ...items.map(i => `• ${i.name} × ${i.qty} = ₹${i.sub}`),
-        `----------------------`,
-        `*Total Bill: ₹${total}*`
-      ];
-      if (note) lines.push(`Note: ${note}`);
+      btn.disabled = true;
+      statusEl.style.color = "var(--accent-dark)";
+      statusEl.innerText = "Order bheja ja raha hai...";
 
-      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      try {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            orderId,
+            tableNumber: `Table ${tableNo}`,
+            items: items.map(i => `${i.name} × ${i.qty}`).join(", "),
+            rate: total
+          })
+        });
 
-      document.getElementById("receiptOrderId").innerText = orderId;
-      document.getElementById("receiptTableText").innerText = `Table ${tableNo}`;
-      document.getElementById("receiptItemsList").innerHTML = items.map(i => `
-        <div class="summary-row">
-          <span>${i.name} × ${i.qty}</span>
-          <strong>₹${i.sub}</strong>
-        </div>
-      `).join("");
-      document.getElementById("receiptTotalVal").innerText = `₹${total}`;
-      document.getElementById("waOrderLink").href = waLink;
+        document.getElementById("receiptOrderId").innerText = orderId;
+        document.getElementById("receiptTableText").innerText = `Table ${tableNo}`;
+        document.getElementById("receiptItemsList").innerHTML = items.map(i => `
+          <div class="summary-row">
+            <span>${i.name} × ${i.qty}</span>
+            <strong>₹${i.sub}</strong>
+          </div>
+        `).join("");
+        document.getElementById("receiptTotalVal").innerText = `₹${total}`;
 
-      cart = {};
-      renderMenu();
-      goScreen("receiptScreen");
-      window.open(waLink, "_blank");
+        cart = {};
+        renderMenu();
+        goScreen("receiptScreen");
+      } catch (err) {
+        statusEl.style.color = "#b91c1c";
+        statusEl.innerText = "Order bhejne mein dikkat aayi.";
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function newOrderReset() {
-      document.getElementById("customerNote").value = "";
+      document.getElementById("orderStatus").innerText = "";
       goScreen("menuScreen");
-    }
-
-    function setRating(val, btn) {
-      selectedRating = val;
-      document.querySelectorAll(".star-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function sendFeedback() {
-      const comment = document.getElementById("feedbackMsg").value.trim();
-      const text = [
-        `*${CAFE_NAME} — Guest Feedback*`,
-        `Table: *Table ${tableNo}*`,
-        `Rating: *${selectedRating} / 5 ★*`,
-        comment ? `Comment: ${comment}` : "Comment: Loved the experience!"
-      ].join("\n");
-
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-      document.getElementById("feedbackMsg").value = "";
-      window.open(waUrl, "_blank");
     }
 
     function buildAllTableQRs() {
@@ -763,7 +698,7 @@
           text: url,
           width: 124,
           height: 124,
-          colorDark: "#0f172a",
+          colorDark: "#1c1917",
           colorLight: "#ffffff"
         });
       }
