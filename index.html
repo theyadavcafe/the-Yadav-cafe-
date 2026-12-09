@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Yadav Cafe - Menu & 8 Table QRs</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f0f9ff; color: #0f172a; padding-bottom: 95px; }
+    header { background: #0284c7; color: #fff; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 10px rgba(2,132,199,0.2); }
+    header h1 { margin: 0; font-size: 21px; letter-spacing: 0.3px; }
+    .badge { display: inline-block; background: #fff; color: #0284c7; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-top: 6px; font-size: 13px; }
+    .container { max-width: 640px; margin: 16px auto; padding: 0 14px; }
+    .card { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 11px; box-shadow: 0 2px 8px rgba(2,132,199,0.07); display: flex; justify-content: space-between; align-items: center; }
+    .item-info h3 { margin: 0 0 4px; font-size: 16px; }
+    .item-info p { margin: 0; color: #0284c7; font-weight: 700; font-size: 15px; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .btn { background: #0284c7; color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
+    .btn-wa { background: #16a34a; color: #fff; border: none; padding: 11px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+    .btn-outline { background: #e0f2fe; color: #0284c7; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #0f172a; color: #fff; padding: 14px 18px; display: none; justify-content: space-between; align-items: center; z-index: 20; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .bill-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; font-size: 15px; }
+    .total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; padding-top: 12px; color: #0284c7; }
+    input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 8px 0 12px; font-size: 15px; }
+    .qr-section { margin-top: 24px; background: #fff; padding: 16px; border-radius: 12px; border: 1px solid #bae6fd; }
+    .status-ok { background: #dcfce7; color: #166534; padding: 9px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; margin-top: 16px; }
+    .qr-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; text-align: center; }
+    .qr-card h4 { margin: 0 0 8px; color: #0284c7; font-size: 15px; }
+    .qr-card .qr-box { display: flex; justify-content: center; }
+    .qr-card p { margin: 8px 0 0; font-size: 11px; color: #64748b; word-break: break-all; }
+    #singleQrBox { margin-top: 14px; display: flex; justify-content: center; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 id="cafeNameHeading">The Yadav Cafe</h1>
+  <div class="badge" id="tableBadge">Table No: 1</div>
+</header>
+
+<div class="container">
+  <!-- SCREEN 1: MENU + 8 TABLES QR GENERATOR -->
+  <div id="menuScreen" class="screen active">
+    <div id="menuStatus" class="status-ok">✓ Menu Ready — Items select karein ya neeche Table 1–8 ke QR dekhein/banayein.</div>
+    <div id="menuList"></div>
+
+    <!-- All 8 Tables QR Section -->
+    <div class="qr-section">
+      <h3 style="margin-top:0;">Table 1 to Table 8 — Alag-Alag QR Codes</h3>
+      <p style="font-size:13px; color:#475569; margin-top:0;">Har table ka QR alag link (<code>?table=1</code> se <code>?table=8</code>) ke saath banega.</p>
+      <button class="btn" id="genAllQrBtn" style="width:100%;" onclick="generateAll8TablesQR()">Generate All 8 Table QRs (Table 1 - 8)</button>
+      <div class="qr-grid" id="allTablesQrGrid"></div>
+    </div>
+
+    <!-- Optional Single Custom Table QR -->
+    <div class="qr-section">
+      <h3 style="margin-top:0;">Custom Table QR Generator</h3>
+      <input type="number" id="qrTableInput" placeholder="Koi bhi table number daalein (e.g. 9)" min="1" />
+      <button class="btn" id="genSingleQrBtn" style="width:100%;" onclick="generateSingleTableQR()">Generate Single Table QR</button>
+      <div id="singleQrBox"></div>
+      <p id="singleQrLinkText" style="font-size:12px; color:#64748b; text-align:center; word-break:break-all;"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: BILL SUMMARY -->
+  <div id="billScreen" class="screen">
+    <div style="background:#fff; padding:18px; border-radius:12px; box-shadow: 0 2px 8px rgba(2,132,199,0.08);">
+      <h2 style="margin-top:0;">Your Bill Summary</h2>
+      <div id="billItems"></div>
+      <div class="total-row">
+        <span>Total Amount</span>
+        <span id="billTotal">₹0</span>
+      </div>
+      <label style="display:block; margin-top:14px; font-size:14px; font-weight:600;">Customer Name / Note (Optional)</label>
+      <input type="text" id="customerNote" placeholder="e.g. Amit - Less sugar" />
+      <div style="display:flex; gap:10px;">
+        <button class="btn" style="background:#64748b; flex:1;" onclick="showScreen('menuScreen')">← Back</button>
+        <button class="btn-wa" style="flex:2;" onclick="proceedToWhatsAppOrder()">Next & Order on WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: ORDER RECEIPT + WHATSAPP RE-OPEN -->
+  <div id="receiptScreen" class="screen">
+    <div style="background:#fff; padding:22px; border-radius:12px; text-align:center; box-shadow: 0 2px 8px rgba(2,132,199,0.08);">
+      <div style="font-size:40px;">✅</div>
+      <h2 style="color:#16a34a; margin:8px 0;">Order Ready for WhatsApp!</h2>
+      <p style="color:#475569; margin:4px 0;">Order ID: <strong id="receiptId"></strong></p>
+      <p style="color:#475569; margin:4px 0;" id="receiptTable"></p>
+      <div id="receiptItems" style="text-align:left; margin:16px 0; border-top:1px solid #e2e8f0; padding-top:10px;"></div>
+      <div class="total-row">
+        <span>Total Bill</span>
+        <span id="receiptTotal">₹0</span>
+      </div>
+      <a id="waDirectLink" href="#" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none; margin-top:16px;">
+        <button class="btn-wa" style="width:100%;">Open WhatsApp Order Again</button>
+      </a>
+      <button class="btn" style="width:100%; margin-top:10px;" onclick="resetOrder()">Order More Items</button>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Continue Bar -->
+<div class="bottom-bar" id="bottomBar">
+  <div>
+    <strong id="barCount">0 Items</strong> • <span id="barTotal">₹0</span>
+  </div>
+  <button class="btn" onclick="openBill()">Continue →</button>
+</div>
+
+<script>
+  // ==========================================
+  // THE YADAV CAFE CONFIGURATION
+  // ==========================================
+  const CAFE_NAME = "The Yadav Cafe";
+  const WHATSAPP_NUMBER = "917800078551";
+  const TOTAL_TABLES = 8;
+
+  const MENU_ITEMS = [
+    { id: 1, name: "Chai", price: 10 },
+    { id: 2, name: "Kulhad Chai", price: 20 },
+    { id: 3, name: "Hot Coffee", price: 40 },
+    { id: 4, name: "Cold Coffee", price: 120 },
+    { id: 5, name: "Sandwich", price: 30 },
+    { id: 6, name: "Samosa", price: 50 },
+    { id: 7, name: "Chocolate Shake", price: 170 },
+    { id: 8, name: "Banana Shake", price: 50 }
+  ];
+
+  document.getElementById("cafeNameHeading").innerText = CAFE_NAME;
+  const params = new URLSearchParams(window.location.search);
+  const tableNo = params.get("table") || "1";
+  document.getElementById("tableBadge").innerText = `Table No: ${tableNo}`;
+
+  let cart = {};
+  const isMenuReady = Array.isArray(MENU_ITEMS) && MENU_ITEMS.length > 0 && MENU_ITEMS.every(i => i.name && Number(i.price) > 0);
+
+  function renderMenu() {
+    const statusEl = document.getElementById("menuStatus");
+    const genAllBtn = document.getElementById("genAllQrBtn");
+    const genSingleBtn = document.getElementById("genSingleQrBtn");
+    const list = document.getElementById("menuList");
+
+    if (!isMenuReady) {
+      statusEl.style.background = "#fee2e2";
+      statusEl.style.color = "#991b1b";
+      statusEl.innerText = "⚠ Pehle MENU_ITEMS mein kam se kam 1 item aur price set karein.";
+      genAllBtn.disabled = true;
+      genSingleBtn.disabled = true;
+      list.innerHTML = `<div class="card"><p style="margin:0;">Menu empty hai.</p></div>`;
+      return;
+    }
+
+    genAllBtn.disabled = false;
+    genSingleBtn.disabled = false;
+    list.innerHTML = MENU_ITEMS.map(item => {
+      const qty = cart[item.id] || 0;
+      return `
+        <div class="card">
+          <div class="item-info">
+            <h3>${item.name}</h3>
+            <p>₹${item.price}</p>
+          </div>
+          <div class="qty-box">
+            ${qty > 0 ? `
+              <button class="btn-outline" onclick="updateQty(${item.id}, -1)">-</button>
+              <strong>${qty}</strong>
+              <button class="btn-outline" onclick="updateQty(${item.id}, 1)">+</button>
+            ` : `<button class="btn" onclick="updateQty(${item.id}, 1)">+ Add</button>`}
+          </div>
+        </div>
+      `;
+    }).join("");
+    updateBar();
+  }
+
+  function updateQty(id, change) {
+    cart[id] = (cart[id] || 0) + change;
+    if (cart[id] <= 0) delete cart[id];
+    renderMenu();
+  }
+
+  function getCartSummary() {
+    let items = [], total = 0, count = 0;
+    for (const [id, qty] of Object.entries(cart)) {
+      const item = MENU_ITEMS.find(m => m.id == id);
+      const sub = item.price * qty;
+      items.push({ name: item.name, price: item.price, qty, subtotal: sub });
+      total += sub;
+      count += qty;
+    }
+    return { items, total, count };
+  }
+
+  function updateBar() {
+    const { total, count } = getCartSummary();
+    const bar = document.getElementById("bottomBar");
+    bar.style.display = count > 0 ? "flex" : "none";
+    document.getElementById("barCount").innerText = `${count} Item${count > 1 ? "s" : ""}`;
+    document.getElementById("barTotal").innerText = `₹${total}`;
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    document.getElementById("bottomBar").style.display = (id === "menuScreen" && getCartSummary().count > 0) ? "flex" : "none";
+  }
+
+  function openBill() {
+    const { items, total } = getCartSummary();
+    document.getElementById("billItems").innerHTML = items.map(i =>
+      `<div class="bill-row"><span>${i.name} × ${i.qty}</span><strong>₹${i.subtotal}</strong></div>`
+    ).join("");
+    document.getElementById("billTotal").innerText = `₹${total}`;
+    showScreen("billScreen");
+  }
+
+  function proceedToWhatsAppOrder() {
+    const { items, total } = getCartSummary();
+    if (items.length === 0) return alert("Pehle kam se kam 1 item select karein.");
+
+    const note = document.getElementById("customerNote").value.trim();
+    const orderCode = "YDV-" + Math.floor(1000 + Math.random() * 9000);
+
+    const lines = [
+      `*${CAFE_NAME} - New Order*`,
+      `Order ID: *${orderCode}*`,
+      `Table No: *${tableNo}*`,
+      `----------------------`,
+      ...items.map(i => `• ${i.name} × ${i.qty} = ₹${i.subtotal}`),
+      `----------------------`,
+      `*Total Amount: ₹${total}*`
+    ];
+    if (note) lines.push(`Note: ${note}`);
+
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+
+    document.getElementById("receiptId").innerText = orderCode;
+    document.getElementById("receiptTable").innerText = `Table No: ${tableNo}`;
+    document.getElementById("receiptItems").innerHTML = items.map(i =>
+      `<div class="bill-row"><span>${i.name} × ${i.qty}</span><strong>₹${i.subtotal}</strong></div>`
+    ).join("");
+    document.getElementById("receiptTotal").innerText = `₹${total}`;
+    document.getElementById("waDirectLink").href = waUrl;
+
+    cart = {};
+    renderMenu();
+    showScreen("receiptScreen");
+
+    window.open(waUrl, "_blank");
+  }
+
+  function resetOrder() {
+    document.getElementById("customerNote").value = "";
+    showScreen("menuScreen");
+  }
+
+  function generateAll8TablesQR() {
+    if (!isMenuReady) return alert("Pehle menu aur price set karein!");
+    const grid = document.getElementById("allTablesQrGrid");
+    grid.innerHTML = "";
+    const baseUrl = window.location.origin + window.location.pathname;
+
+    for (let t = 1; t <= TOTAL_TABLES; t++) {
+      const fullUrl = `${baseUrl}?table=${t}`;
+      const card = document.createElement("div");
+      card.className = "qr-card";
+
+      const title = document.createElement("h4");
+      title.innerText = `Table ${t}`;
+
+      const box = document.createElement("div");
+      box.className = "qr-box";
+
+      const linkNote = document.createElement("p");
+      linkNote.innerText = fullUrl;
+
+      card.appendChild(title);
+      card.appendChild(box);
+      card.appendChild(linkNote);
+      grid.appendChild(card);
+
+      new QRCode(box, { text: fullUrl, width: 130, height: 130 });
+    }
+  }
+
+  function generateSingleTableQR() {
+    if (!isMenuReady) return alert("Pehle menu aur price set karein!");
+    const t = document.getElementById("qrTableInput").value;
+    if (!t) return alert("Table number daalein");
+    const baseUrl = window.location.origin + window.location.pathname;
+    const fullUrl = `${baseUrl}?table=${t}`;
+    const qrDiv = document.getElementById("singleQrBox");
+    qrDiv.innerHTML = "";
+    new QRCode(qrDiv, { text: fullUrl, width: 180, height: 180 });
+    document.getElementById("singleQrLinkText").innerText = fullUrl;
+  }
+
+  renderMenu();
+</script>
+</body>
+</html>
