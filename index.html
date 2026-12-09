@@ -24,7 +24,6 @@
 
     * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 
-    /* Clear full-page cafe background */
     html, body {
       margin: 0;
       min-height: 100vh;
@@ -316,6 +315,9 @@
     .btn-primary-sheet:disabled { opacity: 0.65; cursor: not-allowed; }
     .status-note { font-size: 13px; font-weight: 700; color: var(--veg-green); margin-top: 10px; min-height: 18px; }
 
+    .qr-section { display: none; }
+    .qr-section.show-qr { display: block; }
+
     .qr-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
@@ -382,7 +384,8 @@
 
       <div id="menuList"></div>
 
-      <section class="box-card">
+      <!-- OWNER ONLY: ?qr=1 se khulega; customer QR scan par hidden rahega -->
+      <section class="box-card qr-section" id="qrStudioSection">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <div>
             <h3 style="margin:0; font-size:18px; font-weight:800;">Table 1 – 8 QR Studio</h3>
@@ -445,7 +448,6 @@
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby9D58X3sxuVRG8DcwkocuX9VfyeGNIa7f3GK8dQ7p--TZm3iDg5BGGmZRKAUBnYodYLA/exec";
     const TOTAL_TABLES = 8;
 
-    // Ek hi file mein clear full-page background image
     const CAFE_BG_IMAGE = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=90";
     document.documentElement.style.setProperty("--cafe-bg-url", `url("${CAFE_BG_IMAGE}")`);
 
@@ -518,8 +520,14 @@
 
     const params = new URLSearchParams(window.location.search);
     const tableNo = params.get("table") || "1";
+    const showQrStudio = params.get("qr") === "1";
+
     document.getElementById("tablePill").innerText = `TABLE ${tableNo}`;
     document.getElementById("billTableLabel").innerText = `TABLE ${tableNo}`;
+
+    if (showQrStudio) {
+      document.getElementById("qrStudioSection").classList.add("show-qr");
+    }
 
     let cart = {};
     let activeCat = "All";
@@ -673,6 +681,7 @@
     }
 
     function buildAllTableQRs() {
+      if (!showQrStudio) return;
       const grid = document.getElementById("qrGrid");
       grid.innerHTML = "";
       const baseUrl = window.location.origin + window.location.pathname;
