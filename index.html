@@ -14,7 +14,7 @@
       --accent-bright: #f59e0b;
       --accent-soft: #fef3c7;
       --accent-tint: #fffbeb;
-      --card: rgba(255, 255, 255, 0.84);
+      --card: rgba(255, 255, 255, 0.86);
       --text: #1c1917;
       --muted: #44403c;
       --border: rgba(217, 119, 6, 0.30);
@@ -289,6 +289,46 @@
       font-weight: 900;
       color: var(--accent-dark);
     }
+
+    /* Dining Option Toggle (Dine-In vs Takeaway) */
+    .dining-choice-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .dining-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 9px;
+      display: block;
+    }
+    .dining-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .dining-btn {
+      background: #ffffff;
+      border: 2px solid #e7e5e4;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .dining-btn .d-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+    .dining-btn .d-title { font-size: 14px; font-weight: 800; color: var(--text); display: block; }
+    .dining-btn .d-sub { font-size: 11.5px; color: var(--muted); display: block; margin-top: 2px; }
+    .dining-btn.selected {
+      background: var(--accent-tint);
+      border-color: var(--accent-main);
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.22);
+    }
+    .dining-btn.selected .d-title { color: var(--accent-dark); }
+
     .btn-group { display: flex; gap: 10px; margin-top: 16px; }
     .btn-back {
       flex: 1;
@@ -314,6 +354,29 @@
     }
     .btn-primary-sheet:disabled { opacity: 0.65; cursor: not-allowed; }
     .status-note { font-size: 13px; font-weight: 700; color: var(--veg-green); margin-top: 10px; min-height: 18px; }
+
+    /* Greeting Banner on Order Confirmation */
+    .greeting-banner {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .greeting-banner h4 {
+      margin: 0 0 5px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: var(--accent-dark);
+    }
+    .greeting-banner p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #57534e;
+      font-weight: 600;
+    }
 
     .qr-section { display: none; }
     .qr-section.show-qr { display: block; }
@@ -364,6 +427,7 @@
   </header>
 
   <main class="container">
+    <!-- SCREEN 1: MENU -->
     <div id="menuScreen" class="screen active">
       <div class="search-wrap">
         <span>🔍</span>
@@ -384,12 +448,12 @@
 
       <div id="menuList"></div>
 
-      <!-- OWNER ONLY: ?qr=1 se khulega; customer QR scan par hidden rahega -->
+      <!-- OWNER ONLY: opens with ?qr=1 -->
       <section class="box-card qr-section" id="qrStudioSection">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <div>
             <h3 style="margin:0; font-size:18px; font-weight:800;">Table 1 – 8 QR Studio</h3>
-            <p style="margin:3px 0 0; font-size:12.5px; color:var(--muted);">Har table ka alag QR generate aur PNG download karein.</p>
+            <p style="margin:3px 0 0; font-size:12.5px; color:var(--muted);">Generate and download separate QR codes for each table.</p>
           </div>
           <button type="button" class="btn-add" onclick="buildAllTableQRs()">Refresh 8 QRs</button>
         </div>
@@ -397,6 +461,7 @@
       </section>
     </div>
 
+    <!-- SCREEN 2: BILL SUMMARY + DINE-IN / TAKEAWAY -->
     <div id="billScreen" class="screen">
       <div class="box-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -410,19 +475,45 @@
           <span id="billTotalVal">₹0</span>
         </div>
 
+        <div class="dining-choice-wrap">
+          <span class="dining-label">Choose Order Type</span>
+          <div class="dining-grid">
+            <button type="button" class="dining-btn selected" id="optDineIn" onclick="selectDiningType('Dine-In')">
+              <span class="d-icon">🍽️</span>
+              <span class="d-title">Dine-In</span>
+              <span class="d-sub">Serve at Your Table</span>
+            </button>
+            <button type="button" class="dining-btn" id="optTakeaway" onclick="selectDiningType('Takeaway')">
+              <span class="d-icon">🛍️</span>
+              <span class="d-title">Takeaway</span>
+              <span class="d-sub">Pack to Go</span>
+            </button>
+          </div>
+        </div>
+
         <div class="btn-group">
           <button type="button" class="btn-back" onclick="goScreen('menuScreen')">← Back</button>
-          <button type="button" class="btn-primary-sheet" id="placeOrderBtn" onclick="placeOrderToSheet()">Next & Place Order →</button>
+          <button type="button" class="btn-primary-sheet" id="placeOrderBtn" onclick="placeOrderToSheet()">Confirm & Place Order →</button>
         </div>
         <div class="status-note" id="orderStatus"></div>
       </div>
     </div>
 
+    <!-- SCREEN 3: RECEIPT + GREETING -->
     <div id="receiptScreen" class="screen">
       <div class="box-card" style="text-align:center;">
-        <div style="width:56px; height:56px; border-radius:50%; background:var(--accent-soft); color:var(--accent-dark); font-size:28px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;">✓</div>
-        <h2 style="margin:12px 0 4px; color:var(--accent-dark); font-weight:900;">Order Sent!</h2>
-        <p style="margin:0; font-size:13px; color:var(--muted);">Order ID: <strong id="receiptOrderId"></strong> • <strong id="receiptTableText"></strong></p>
+        <div style="width:58px; height:58px; border-radius:50%; background:var(--accent-soft); color:var(--accent-dark); font-size:28px; font-weight:900; display:inline-flex; align-items:center; justify-content:center;">✓</div>
+        <h2 style="margin:12px 0 4px; color:var(--accent-dark); font-weight:900;">Order Confirmed!</h2>
+        <p style="margin:0; font-size:13px; color:var(--muted);">
+          Order ID: <strong id="receiptOrderId"></strong> • <strong id="receiptTableText"></strong>
+        </p>
+
+        <div class="greeting-banner">
+          <h4>🙏 Thank You for Ordering at The Yadav Cafe!</h4>
+          <p id="greetingMessageText">
+            Your order has been sent to our kitchen and will be freshly prepared shortly. Sip • Chill • Repeat! ☕✨
+          </p>
+        </div>
 
         <div id="receiptItemsList" style="text-align:left; margin-top:16px; border-top:1px solid var(--border); padding-top:8px;"></div>
         <div class="summary-total">
@@ -531,6 +622,13 @@
 
     let cart = {};
     let activeCat = "All";
+    let diningType = "Dine-In";
+
+    function selectDiningType(type) {
+      diningType = type;
+      document.getElementById("optDineIn").classList.toggle("selected", type === "Dine-In");
+      document.getElementById("optTakeaway").classList.toggle("selected", type === "Takeaway");
+    }
 
     function selectCategory(cat, btn) {
       activeCat = cat;
@@ -552,7 +650,7 @@
 
       const list = document.getElementById("menuList");
       if (!items.length) {
-        list.innerHTML = `<div class="box-card" style="text-align:center; color:var(--muted);">Koi item nahi mila.</div>`;
+        list.innerHTML = `<div class="box-card" style="text-align:center; color:var(--muted);">No items found.</div>`;
         return;
       }
 
@@ -636,10 +734,11 @@
       const btn = document.getElementById("placeOrderBtn");
       const statusEl = document.getElementById("orderStatus");
       const orderId = "YDV-" + Math.floor(1000 + Math.random() * 9000);
+      const tableWithMode = `Table ${tableNo} (${diningType})`;
 
       btn.disabled = true;
       statusEl.style.color = "var(--accent-dark)";
-      statusEl.innerText = "Order bheja ja raha hai...";
+      statusEl.innerText = "Placing your order...";
 
       try {
         await fetch(GOOGLE_SHEET_URL, {
@@ -648,14 +747,20 @@
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             orderId,
-            tableNumber: `Table ${tableNo}`,
+            tableNumber: tableWithMode,
             items: items.map(i => `${i.name} × ${i.qty}`).join(", "),
             rate: total
           })
         });
 
         document.getElementById("receiptOrderId").innerText = orderId;
-        document.getElementById("receiptTableText").innerText = `Table ${tableNo}`;
+        document.getElementById("receiptTableText").innerText = `Table ${tableNo} • ${diningType}`;
+
+        document.getElementById("greetingMessageText").innerText =
+          diningType === "Dine-In"
+            ? `Your Dine-In order for Table ${tableNo} has been sent to our kitchen. It will be freshly served to your table shortly. Sip • Chill • Repeat! ☕✨`
+            : `Your Takeaway order has been sent to our kitchen. It will be freshly packed and ready at the counter shortly. Safe travels & visit again! ☕✨`;
+
         document.getElementById("receiptItemsList").innerHTML = items.map(i => `
           <div class="summary-row">
             <span>${i.name} × ${i.qty}</span>
@@ -669,7 +774,7 @@
         goScreen("receiptScreen");
       } catch (err) {
         statusEl.style.color = "#b91c1c";
-        statusEl.innerText = "Order bhejne mein dikkat aayi.";
+        statusEl.innerText = "Unable to place order. Please try again.";
       } finally {
         btn.disabled = false;
       }
