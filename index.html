@@ -19,6 +19,7 @@
       --muted: #44403c;
       --border: rgba(217, 119, 6, 0.30);
       --veg-green: #15803d;
+      --nonveg-red: #b91c1c;
       --cafe-bg-url: url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=90");
     }
 
@@ -109,11 +110,45 @@
       background: transparent;
     }
 
+    /* Top Veg / Non-Veg Filter Bar */
+    .diet-filter-bar {
+      display: flex;
+      gap: 8px;
+      margin: 12px 2px 2px;
+      flex-wrap: wrap;
+    }
+    .diet-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .diet-btn.active {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+    }
+    .diet-btn.veg.active {
+      background: var(--veg-green);
+      border-color: var(--veg-green);
+      color: #ffffff;
+    }
+    .diet-btn.nonveg.active {
+      background: var(--nonveg-red);
+      border-color: var(--nonveg-red);
+      color: #ffffff;
+    }
+
     .cat-row {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 14px 2px 6px;
+      padding: 12px 2px 6px;
       scrollbar-width: none;
     }
     .cat-row::-webkit-scrollbar { display: none; }
@@ -140,7 +175,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 16px 2px 10px;
+      margin: 14px 2px 10px;
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
@@ -198,6 +233,31 @@
       height: 6px;
       border-radius: 50%;
       background: var(--veg-green);
+    }
+    .nonveg-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--nonveg-red);
+      margin-bottom: 4px;
+    }
+    .nonveg-box {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--nonveg-red);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nonveg-box::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--nonveg-red);
     }
     .dish-name { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
     .dish-copy { margin: 4px 0 8px; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
@@ -290,7 +350,6 @@
       color: var(--accent-dark);
     }
 
-    /* Dining Option Toggle (Dine-In vs Takeaway) */
     .dining-choice-wrap {
       margin-top: 16px;
       padding-top: 14px;
@@ -355,7 +414,6 @@
     .btn-primary-sheet:disabled { opacity: 0.65; cursor: not-allowed; }
     .status-note { font-size: 13px; font-weight: 700; color: var(--veg-green); margin-top: 10px; min-height: 18px; }
 
-    /* Greeting Banner on Order Confirmation */
     .greeting-banner {
       margin-top: 16px;
       background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
@@ -431,19 +489,28 @@
     <div id="menuScreen" class="screen active">
       <div class="search-wrap">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search chai, coffee, shake, samosa..." oninput="renderMenu()" />
+        <input type="text" id="searchInput" placeholder="Search chai, coffee, shake, waffle, combo..." oninput="renderMenu()" />
+      </div>
+
+      <!-- Top Veg / Non-Veg Filter Buttons -->
+      <div class="diet-filter-bar" role="group" aria-label="Veg Non-Veg Filter">
+        <button type="button" class="diet-btn active" id="dietAll" onclick="selectDiet('All', this)">All</button>
+        <button type="button" class="diet-btn veg" id="dietVeg" onclick="selectDiet('Veg', this)">🟢 Veg</button>
+        <button type="button" class="diet-btn nonveg" id="dietNonVeg" onclick="selectDiet('Non-Veg', this)">🔴 Non-Veg</button>
       </div>
 
       <div class="cat-row">
-        <button class="cat-pill active" onclick="selectCategory('All', this)">All Menu</button>
-        <button class="cat-pill" onclick="selectCategory('Hot & Cold', this)">Chai & Coffee</button>
-        <button class="cat-pill" onclick="selectCategory('Snacks', this)">Snacks</button>
-        <button class="cat-pill" onclick="selectCategory('Shakes', this)">Shakes</button>
+        <button type="button" class="cat-pill active" onclick="selectCategory('All', this)">All Menu</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Hot & Cold', this)">Chai &amp; Coffee</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Snacks', this)">Snacks</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Shakes', this)">Shakes</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Desserts', this)">Desserts</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('8. Combos', this)">8. Combos</button>
       </div>
 
       <div class="section-head">
         <span id="sectionTitle">Curated Menu</span>
-        <span id="itemCountText">8 Items</span>
+        <span id="itemCountText">19 Items</span>
       </div>
 
       <div id="menuList"></div>
@@ -493,7 +560,7 @@
 
         <div class="btn-group">
           <button type="button" class="btn-back" onclick="goScreen('menuScreen')">← Back</button>
-          <button type="button" class="btn-primary-sheet" id="placeOrderBtn" onclick="placeOrderToSheet()">Confirm & Place Order →</button>
+          <button type="button" class="btn-primary-sheet" id="placeOrderBtn" onclick="placeOrderToSheet()">Confirm &amp; Place Order →</button>
         </div>
         <div class="status-note" id="orderStatus"></div>
       </div>
@@ -548,6 +615,7 @@
         name: "Chai",
         price: 10,
         category: "Hot & Cold",
+        diet: "Veg",
         desc: "Classic kadak tea brewed fresh with aromatic leaves.",
         img: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=300&q=80"
       },
@@ -556,6 +624,7 @@
         name: "Kulhad Chai",
         price: 20,
         category: "Hot & Cold",
+        diet: "Veg",
         desc: "Earthy traditional kulhad tea with rich spiced warmth.",
         img: "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=300&q=80"
       },
@@ -564,6 +633,7 @@
         name: "Hot Coffee",
         price: 40,
         category: "Hot & Cold",
+        diet: "Veg",
         desc: "Velvety roasted coffee topped with rich micro-foam.",
         img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80"
       },
@@ -572,6 +642,7 @@
         name: "Cold Coffee",
         price: 120,
         category: "Hot & Cold",
+        diet: "Veg",
         desc: "Chilled thick blended coffee with smooth cocoa finish.",
         img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
       },
@@ -580,6 +651,7 @@
         name: "Sandwich",
         price: 30,
         category: "Snacks",
+        diet: "Veg",
         desc: "Golden toasted bread layered with fresh spiced veggies.",
         img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80"
       },
@@ -588,6 +660,7 @@
         name: "Samosa",
         price: 50,
         category: "Snacks",
+        diet: "Veg",
         desc: "Crisp flaky pastry stuffed with savory potato masala.",
         img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=300&q=80"
       },
@@ -596,6 +669,7 @@
         name: "Chocolate Shake",
         price: 170,
         category: "Shakes",
+        diet: "Veg",
         desc: "Indulgent dark chocolate shake blended extra thick.",
         img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=300&q=80"
       },
@@ -604,8 +678,108 @@
         name: "Banana Shake",
         price: 50,
         category: "Shakes",
+        diet: "Veg",
         desc: "Creamy chilled banana smoothie with natural sweetness.",
         img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 9,
+        name: "Chocolate Waffle",
+        price: 150,
+        category: "Desserts",
+        diet: "Veg",
+        desc: "Crispy golden waffle loaded with rich chocolate drizzle.",
+        img: "https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 10,
+        name: "Belgian Waffle",
+        price: 180,
+        category: "Desserts",
+        diet: "Veg",
+        desc: "Authentic crisp-outside fluffy-inside Belgian waffle.",
+        img: "https://images.unsplash.com/photo-1504387828636-abeb50778c0c?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 11,
+        name: "Chocolate Pastry",
+        price: 100,
+        category: "Desserts",
+        diet: "Veg",
+        desc: "Soft sponge layered with smooth chocolate ganache.",
+        img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 12,
+        name: "Cheesecake",
+        price: 220,
+        category: "Desserts",
+        diet: "Veg",
+        desc: "Creamy rich cheesecake on a buttery biscuit crust.",
+        img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 13,
+        name: "Ice Cream Sundae",
+        price: 150,
+        category: "Desserts",
+        diet: "Veg",
+        desc: "Chilled scoops topped with syrup, nuts & sweet treats.",
+        img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 14,
+        name: "Burger + Fries + Cold Drink",
+        price: 199,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Combo value pack with crispy fries and chilled drink.",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 15,
+        name: "Pizza + Cold Drink",
+        price: 249,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Freshly baked pizza paired with a chilled cold drink.",
+        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 16,
+        name: "Sandwich + Cold Coffee",
+        price: 199,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Toasted sandwich served with thick chilled cold coffee.",
+        img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 17,
+        name: "Pasta + Mojito",
+        price: 249,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Flavorful pasta combo with refreshing chilled mojito.",
+        img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 18,
+        name: "Burger + Cold Coffee",
+        price: 189,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Hearty burger paired with creamy cold coffee.",
+        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 19,
+        name: "2 Burgers + Fries",
+        price: 249,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Double burger sharing combo with golden french fries.",
+        img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300&q=80"
       }
     ];
 
@@ -622,7 +796,15 @@
 
     let cart = {};
     let activeCat = "All";
+    let activeDiet = "All";
     let diningType = "Dine-In";
+
+    function selectDiet(diet, btn) {
+      activeDiet = diet;
+      document.querySelectorAll(".diet-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMenu();
+    }
 
     function selectDiningType(type) {
       diningType = type;
@@ -641,26 +823,32 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const items = MENU_ITEMS.filter(m => {
         const okCat = activeCat === "All" || m.category === activeCat;
+        const okDiet = activeDiet === "All" || m.diet === activeDiet;
         const okText = m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
-        return okCat && okText;
+        return okCat && okDiet && okText;
       });
 
-      document.getElementById("sectionTitle").innerText = activeCat === "All" ? "Curated Menu" : activeCat;
+      const baseTitle = activeCat === "All" ? "Curated Menu" : activeCat;
+      document.getElementById("sectionTitle").innerText = activeDiet === "All" ? baseTitle : `${baseTitle} • ${activeDiet}`;
       document.getElementById("itemCountText").innerText = `${items.length} Item${items.length === 1 ? "" : "s"}`;
 
       const list = document.getElementById("menuList");
       if (!items.length) {
-        list.innerHTML = `<div class="box-card" style="text-align:center; color:var(--muted);">No items found.</div>`;
+        list.innerHTML = `<div class="box-card" style="text-align:center; color:var(--muted);">No items found for this filter.</div>`;
         return;
       }
 
       list.innerHTML = items.map(item => {
         const qty = cart[item.id] || 0;
+        const isNonVeg = item.diet === "Non-Veg";
         return `
           <article class="dish-card">
             <img class="dish-photo" src="${item.img}" alt="${item.name}" onerror="this.src='https://placehold.co/300x300/fef3c7/92400e?text=${encodeURIComponent(item.name)}'" />
             <div class="dish-info">
-              <div class="veg-tag"><span class="veg-box"></span> PURE VEG</div>
+              <div class="${isNonVeg ? "nonveg-tag" : "veg-tag"}">
+                <span class="${isNonVeg ? "nonveg-box" : "veg-box"}"></span>
+                ${isNonVeg ? "NON-VEG" : "VEG"}
+              </div>
               <h3 class="dish-name">${item.name}</h3>
               <p class="dish-copy">${item.desc}</p>
               <div class="dish-bottom">
@@ -691,6 +879,7 @@
       let items = [], total = 0, count = 0;
       for (const [id, qty] of Object.entries(cart)) {
         const item = MENU_ITEMS.find(x => x.id == id);
+        if (!item) continue;
         const sub = item.price * qty;
         items.push({ name: item.name, price: item.price, qty, sub });
         total += sub;
