@@ -489,7 +489,7 @@
     <div id="menuScreen" class="screen active">
       <div class="search-wrap">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search chai, coffee, shake, waffle, combo..." oninput="renderMenu()" />
+        <input type="text" id="searchInput" placeholder="Search combo, chai, coffee, shake, waffle, wrap..." oninput="renderMenu()" />
       </div>
 
       <!-- Top Veg / Non-Veg Filter Buttons -->
@@ -501,16 +501,20 @@
 
       <div class="cat-row">
         <button type="button" class="cat-pill active" onclick="selectCategory('All', this)">All Menu</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('8. Combos', this)">8. Combos</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Hot Beverages', this)">Hot Beverages</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Cold Coffee, Shakes & Coolers', this)">Cold Coffee, Shakes &amp; Coolers</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Snacks, Sandwiches & Wraps', this)">Snacks, Sandwiches &amp; Wraps</button>
+        <button type="button" class="cat-pill" onclick="selectCategory('Breakfast & Desserts', this)">Breakfast &amp; Desserts</button>
         <button type="button" class="cat-pill" onclick="selectCategory('Hot & Cold', this)">Chai &amp; Coffee</button>
         <button type="button" class="cat-pill" onclick="selectCategory('Snacks', this)">Snacks</button>
         <button type="button" class="cat-pill" onclick="selectCategory('Shakes', this)">Shakes</button>
         <button type="button" class="cat-pill" onclick="selectCategory('Desserts', this)">Desserts</button>
-        <button type="button" class="cat-pill" onclick="selectCategory('8. Combos', this)">8. Combos</button>
       </div>
 
       <div class="section-head">
         <span id="sectionTitle">Curated Menu</span>
-        <span id="itemCountText">19 Items</span>
+        <span id="itemCountText">0 Items</span>
       </div>
 
       <div id="menuList"></div>
@@ -610,6 +614,63 @@
     document.documentElement.style.setProperty("--cafe-bg-url", `url("${CAFE_BG_IMAGE}")`);
 
     const MENU_ITEMS = [
+      // 8. Combos (Sabse Pehle)
+      {
+        id: 14,
+        name: "Burger + Fries + Cold Drink",
+        price: 199,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Combo value pack with crispy fries and chilled drink.",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 15,
+        name: "Pizza + Cold Drink",
+        price: 249,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Freshly baked pizza paired with a chilled cold drink.",
+        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 16,
+        name: "Sandwich + Cold Coffee",
+        price: 199,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Toasted sandwich served with thick chilled cold coffee.",
+        img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 17,
+        name: "Pasta + Mojito",
+        price: 249,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Flavorful pasta combo with refreshing chilled mojito.",
+        img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 18,
+        name: "Burger + Cold Coffee",
+        price: 189,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Hearty burger paired with creamy cold coffee.",
+        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 19,
+        name: "2 Burgers + Fries",
+        price: 249,
+        category: "8. Combos",
+        diet: "Veg",
+        desc: "Double burger sharing combo with golden french fries.",
+        img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300&q=80"
+      },
+
+      // Existing Curated Items
       {
         id: 1,
         name: "Chai",
@@ -727,59 +788,310 @@
         desc: "Chilled scoops topped with syrup, nuts & sweet treats.",
         img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80"
       },
+
+      // Hot Beverages
       {
-        id: 14,
-        name: "Burger + Fries + Cold Drink",
-        price: 199,
-        category: "8. Combos",
+        id: 20,
+        name: "Masala Chai",
+        price: 60,
+        category: "Hot Beverages",
         diet: "Veg",
-        desc: "Combo value pack with crispy fries and chilled drink.",
-        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80"
+        desc: "Aromatic spiced Indian tea • Typical ₹60–120.",
+        img: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=300&q=80"
       },
       {
-        id: 15,
-        name: "Pizza + Cold Drink",
-        price: 249,
-        category: "8. Combos",
+        id: 21,
+        name: "Espresso",
+        price: 80,
+        category: "Hot Beverages",
         diet: "Veg",
-        desc: "Freshly baked pizza paired with a chilled cold drink.",
-        img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80"
+        desc: "Rich concentrated shot of espresso • Typical ₹80–120.",
+        img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=300&q=80"
       },
       {
-        id: 16,
-        name: "Sandwich + Cold Coffee",
-        price: 199,
-        category: "8. Combos",
+        id: 22,
+        name: "Green Tea / Herbal Tea",
+        price: 80,
+        category: "Hot Beverages",
         diet: "Veg",
-        desc: "Toasted sandwich served with thick chilled cold coffee.",
+        desc: "Soothing green or herbal infusion • Typical ₹80–140.",
+        img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 23,
+        name: "Americano",
+        price: 100,
+        category: "Hot Beverages",
+        diet: "Veg",
+        desc: "Smooth espresso diluted with hot water • Typical ₹100–150.",
+        img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 24,
+        name: "Cappuccino",
+        price: 120,
+        category: "Hot Beverages",
+        diet: "Veg",
+        desc: "Balanced espresso with steamed & foamed milk • Typical ₹120–180.",
+        img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 25,
+        name: "Cafe Latte",
+        price: 130,
+        category: "Hot Beverages",
+        diet: "Veg",
+        desc: "Creamy milk coffee with a delicate foam layer • Typical ₹130–200.",
+        img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 26,
+        name: "Hot Chocolate",
+        price: 140,
+        category: "Hot Beverages",
+        diet: "Veg",
+        desc: "Rich warm cocoa drink for sweet cravings • Typical ₹140–200.",
+        img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 27,
+        name: "Filter Coffee Latte",
+        price: 150,
+        category: "Hot Beverages",
+        diet: "Veg",
+        desc: "South Indian decoction style latte • Typical ₹150–200.",
+        img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 28,
+        name: "Mocha",
+        price: 150,
+        category: "Hot Beverages",
+        diet: "Veg",
+        desc: "Chocolate & espresso blended with steamed milk • Typical ₹150–220.",
+        img: "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=300&q=80"
+      },
+
+      // Cold Coffee, Shakes & Coolers
+      {
+        id: 29,
+        name: "Fresh Lime Soda",
+        price: 50,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Crisp tangy lime cooler • Typical ₹50–100.",
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 30,
+        name: "Iced Tea (Lemon / Peach)",
+        price: 90,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Chilled refreshing tea in Lemon or Peach • Typical ₹90–160.",
+        img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 31,
+        name: "Cold Coffee (Classic)",
+        price: 120,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Classic chilled cafe cold coffee • Typical ₹120–180.",
+        img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 32,
+        name: "Virgin Mojito",
+        price: 130,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Minty zesty cooler over crushed ice • Typical ₹130–200.",
+        img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 33,
+        name: "Cold Brew",
+        price: 150,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Slow-steeped smooth cold coffee brew • Typical ₹150–230.",
+        img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 34,
+        name: "Chocolate Shake",
+        price: 160,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Thick creamy chocolate milkshake • Typical ₹160–240.",
+        img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 35,
+        name: "Oreo Shake",
+        price: 180,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Cookies & cream blended shake • Typical ₹180–260.",
+        img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 36,
+        name: "Caramel Frappe",
+        price: 180,
+        category: "Cold Coffee, Shakes & Coolers",
+        diet: "Veg",
+        desc: "Blended iced coffee with sweet caramel • Typical ₹180–260.",
+        img: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=300&q=80"
+      },
+
+      // Snacks, Sandwiches & Wraps
+      {
+        id: 37,
+        name: "Masala Fries",
+        price: 120,
+        category: "Snacks, Sandwiches & Wraps",
+        diet: "Veg",
+        desc: "Crispy fries tossed with Indian masala • Typical ₹120–180.",
+        img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 38,
+        name: "Classic Veg Sandwich",
+        price: 120,
+        category: "Snacks, Sandwiches & Wraps",
+        diet: "Veg",
+        desc: "Fresh garden veggie sandwich • Typical ₹120–180.",
         img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80"
       },
       {
-        id: 17,
-        name: "Pasta + Mojito",
-        price: 249,
-        category: "8. Combos",
+        id: 39,
+        name: "Peri-Peri Fries",
+        price: 130,
+        category: "Snacks, Sandwiches & Wraps",
         diet: "Veg",
-        desc: "Flavorful pasta combo with refreshing chilled mojito.",
-        img: "https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=300&q=80"
+        desc: "Spicy tangy peri-peri dusted fries • Typical ₹130–200.",
+        img: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=300&q=80"
       },
       {
-        id: 18,
-        name: "Burger + Cold Coffee",
-        price: 189,
-        category: "8. Combos",
+        id: 40,
+        name: "Corn & Cheese Sandwich",
+        price: 140,
+        category: "Snacks, Sandwiches & Wraps",
         diet: "Veg",
-        desc: "Hearty burger paired with creamy cold coffee.",
-        img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=80"
+        desc: "Sweet corn & melted cheese grilled sandwich • Typical ₹140–200.",
+        img: "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=300&q=80"
       },
       {
-        id: 19,
-        name: "2 Burgers + Fries",
-        price: 249,
-        category: "8. Combos",
+        id: 41,
+        name: "Loaded Nachos",
+        price: 160,
+        category: "Snacks, Sandwiches & Wraps",
         diet: "Veg",
-        desc: "Double burger sharing combo with golden french fries.",
-        img: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=300&q=80"
+        desc: "Crunchy tortilla nachos with cheese & toppings • Typical ₹160–240.",
+        img: "https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 42,
+        name: "Bombay Grilled Sandwich",
+        price: 160,
+        category: "Snacks, Sandwiches & Wraps",
+        diet: "Veg",
+        desc: "Street-style chutney, potato & veggie toast • Typical ₹160–220.",
+        img: "https://images.unsplash.com/photo-1481070555726-e2fe8357725c?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 43,
+        name: "Club Sandwich",
+        price: 180,
+        category: "Snacks, Sandwiches & Wraps",
+        diet: "Veg",
+        desc: "Triple-decker toasted club sandwich • Typical ₹180–260.",
+        img: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 44,
+        name: "Paneer Tikka Sandwich",
+        price: 200,
+        category: "Snacks, Sandwiches & Wraps",
+        diet: "Veg",
+        desc: "Spiced paneer tikka filling in toasted bread • Typical ₹200–280.",
+        img: "https://images.unsplash.com/photo-1567234669003-dce7a7a88821?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 45,
+        name: "Chicken Tikka Roll / Wrap",
+        price: 200,
+        category: "Snacks, Sandwiches & Wraps",
+        diet: "Non-Veg",
+        desc: "Juicy chicken tikka wrapped warm • Typical ₹200–280.",
+        img: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80"
+      },
+
+      // Breakfast & Desserts
+      {
+        id: 46,
+        name: "Poha / Upma",
+        price: 80,
+        category: "Breakfast & Desserts",
+        diet: "Veg",
+        desc: "Light homestyle morning poha or upma • Typical ₹80–130.",
+        img: "https://images.unsplash.com/photo-1645177628172-a94c1f96e6db?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 47,
+        name: "Masala Omelette",
+        price: 100,
+        category: "Breakfast & Desserts",
+        diet: "Non-Veg",
+        desc: "Fluffy spiced egg omelette • Typical ₹100–160.",
+        img: "https://images.unsplash.com/photo-1510693206972-df098062cb71?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 48,
+        name: "Chocolate Brownie",
+        price: 130,
+        category: "Breakfast & Desserts",
+        diet: "Veg",
+        desc: "Fudgy warm chocolate brownie • Typical ₹130–190.",
+        img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 49,
+        name: "Belgian Waffle",
+        price: 140,
+        category: "Breakfast & Desserts",
+        diet: "Veg",
+        desc: "Golden crisp Belgian waffle • Typical ₹140–250.",
+        img: "https://images.unsplash.com/photo-1504387828636-abeb50778c0c?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 50,
+        name: "French Toast",
+        price: 150,
+        category: "Breakfast & Desserts",
+        diet: "Veg",
+        desc: "Golden pan-seared sweet toast • Typical ₹150–220.",
+        img: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 51,
+        name: "Pancakes",
+        price: 160,
+        category: "Breakfast & Desserts",
+        diet: "Veg",
+        desc: "Fluffy stacked pancakes with syrup • Typical ₹160–240.",
+        img: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=300&q=80"
+      },
+      {
+        id: 52,
+        name: "Tiramisu / Cheesecake Jar",
+        price: 190,
+        category: "Breakfast & Desserts",
+        diet: "Veg",
+        desc: "Layered dessert jar in Tiramisu or Cheesecake • Typical ₹190–280.",
+        img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80"
       }
     ];
 
@@ -824,7 +1136,7 @@
       const items = MENU_ITEMS.filter(m => {
         const okCat = activeCat === "All" || m.category === activeCat;
         const okDiet = activeDiet === "All" || m.diet === activeDiet;
-        const okText = m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q);
+        const okText = m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
         return okCat && okDiet && okText;
       });
 
