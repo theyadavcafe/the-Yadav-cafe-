@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Yadav Cafe — Sip • Chill • Repeat</title>
+  <title>Demo Cafe — Sip • Chill • Repeat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -448,7 +448,7 @@
     .qr-card {
       background: linear-gradient(180deg, rgba(255, 251, 235, 0.92) 0%, rgba(255, 255, 255, 0.94) 100%);
       border: 1.5px solid #fde68a;
-      border-radius: 16px;
+            border-radius: 16px;
       padding: 12px;
       text-align: center;
     }
@@ -476,7 +476,7 @@
       <div class="hero-bar">
         <div>
           <div class="eyebrow">Sip • Chill • Repeat</div>
-          <h1 class="brand-title">The Yadav Cafe</h1>
+          <h1 class="brand-title">Demo Cafe</h1>
           <p class="brand-sub">Artisan Brews • Golden Bites • Direct Table Ordering</p>
         </div>
         <div class="table-badge" id="tablePill">TABLE 1</div>
@@ -523,10 +523,10 @@
       <section class="box-card qr-section" id="qrStudioSection">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
           <div>
-            <h3 style="margin:0; font-size:18px; font-weight:800;">Table 1 – 8 QR Studio</h3>
+            <h3 style="margin:0; font-size:18px; font-weight:800;">Table 1 – 50 QR Studio</h3>
             <p style="margin:3px 0 0; font-size:12.5px; color:var(--muted);">Generate and download separate QR codes for each table.</p>
           </div>
-          <button type="button" class="btn-add" onclick="buildAllTableQRs()">Refresh 8 QRs</button>
+          <button type="button" class="btn-add" onclick="buildAllTableQRs()">Refresh 50 QRs</button>
         </div>
         <div class="qr-grid" id="qrGrid"></div>
       </section>
@@ -580,7 +580,7 @@
         </p>
 
         <div class="greeting-banner">
-          <h4>🙏 Thank You for Ordering at The Yadav Cafe!</h4>
+          <h4>🙏 Thank You for Ordering at Demo Cafe!</h4>
           <p id="greetingMessageText">
             Your order has been sent to our kitchen and will be freshly prepared shortly. Sip • Chill • Repeat! ☕✨
           </p>
@@ -606,9 +606,9 @@
   </div>
 
   <script>
-    const CAFE_NAME = "The Yadav Cafe";
+    const CAFE_NAME = "Demo Cafe";
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycby9D58X3sxuVRG8DcwkocuX9VfyeGNIa7f3GK8dQ7p--TZm3iDg5BGGmZRKAUBnYodYLA/exec";
-    const TOTAL_TABLES = 8;
+    const TOTAL_TABLES = 50;
 
     const CAFE_BG_IMAGE = "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=90";
     document.documentElement.style.setProperty("--cafe-bg-url", `url("${CAFE_BG_IMAGE}")`);
@@ -891,14 +891,7 @@
         desc: "Chilled refreshing tea in Lemon or Peach • Typical ₹90–160.",
         img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80"
       },
-      {
-        id: 31,
-        name: "Cold Coffee (Classic)",
-        price: 120,
-        category: "Cold Coffee, Shakes & Coolers",
-        diet: "Veg",
-        desc: "Classic chilled cafe cold coffee • Typical ₹120–180.",
-        img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
+              img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
       },
       {
         id: 32,
@@ -1322,7 +1315,7 @@
       if (!src) return;
       const link = document.createElement("a");
       link.href = src;
-      link.download = `The-Yadav-Cafe-Table-${num}.png`;
+      link.download = `Demo-Cafe-Table-${num}.png`;
       link.click();
     }
 
