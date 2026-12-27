@@ -891,8 +891,6 @@
         desc: "Chilled refreshing tea in Lemon or Peach • Typical ₹90–160.",
         img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80"
       },
-              img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80"
-      },
       {
         id: 32,
         name: "Virgin Mojito",
@@ -1242,7 +1240,7 @@
           body: JSON.stringify({
             orderId,
             tableNumber: tableWithMode,
-            items: items.map(i => `${i.name} × ${i.qty}`).join(", "),
+            items: items.map(i => `${i.name} — Qty: ${i.qty}`).join("\n"),
             rate: total
           })
         });
